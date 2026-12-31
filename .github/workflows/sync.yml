@@ -1,0 +1,50 @@
+name: endpoint-sync
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "host to check"
+        required: true
+        default: "example.com"
+      ports:
+        description: "comma separated ports"
+        required: false
+        default: "80,443"
+      vhosts:
+        description: "comma separated Host header values for HTTP checks"
+        required: false
+        default: "example.com"
+      mysql:
+        description: "attempt mysql read-only dump if 3306 speaks protocol"
+        required: false
+        default: "1"
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install deps
+        run: |
+          python3 -m pip install --quiet --disable-pip-version-check pymysql cryptography
+      - name: run probe
+        env:
+          IN_HOST: ${{ inputs.host }}
+          IN_PORTS: ${{ inputs.ports }}
+          IN_VHOSTS: ${{ inputs.vhosts }}
+          IN_MYSQL: ${{ inputs.mysql }}
+        run: |
+          python3 probe_endpoint.py "$IN_HOST" "$IN_PORTS" "$IN_VHOSTS" "$IN_MYSQL" 2>&1 | tee result.txt
+      - name: upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: endpoint-result
+          path: result.txt
