@@ -362,7 +362,7 @@ def main():
     with open("watch_%s_final.json" % TAG, "w") as f:
         json.dump(final, f, ensure_ascii=False, indent=1)
     jline({"ts": now_iso(), "type": "final", **final})
-    P("END", json.dumps(final)[:800], flush=True)
+    P("END", json.dumps(final)[:800])
 
 
 if __name__ == "__main__":
