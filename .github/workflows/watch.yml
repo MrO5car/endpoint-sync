@@ -1,0 +1,69 @@
+name: portwatch
+on:
+  workflow_dispatch:
+    inputs:
+      host:
+        description: "host to watch"
+        required: true
+        default: "example.com"
+      ports:
+        description: "comma separated watch ports"
+        required: false
+        default: "80,443"
+      interval:
+        description: "seconds between rounds"
+        required: false
+        default: "150"
+      duration:
+        description: "total watch seconds"
+        required: false
+        default: "1800"
+      extra:
+        description: "extra ports surveyed once at start"
+        required: false
+        default: ""
+      tag:
+        description: "run tag"
+        required: false
+        default: "run"
+      http_host:
+        description: "Host header value for HTTP fingerprints"
+        required: false
+        default: "example.com"
+      runner:
+        description: "runner label"
+        required: false
+        default: "macos-latest"
+
+permissions:
+  contents: write
+
+jobs:
+  watch:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: run watch
+        env:
+          IN_HOST: ${{ inputs.host }}
+          IN_PORTS: ${{ inputs.ports }}
+          IN_INTERVAL: ${{ inputs.interval }}
+          IN_DURATION: ${{ inputs.duration }}
+          IN_EXTRA: ${{ inputs.extra }}
+          IN_TAG: ${{ inputs.tag }}
+          IN_HTTP_HOST: ${{ inputs.http_host }}
+          IN_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 watch_endpoint.py
+      - name: upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: watch-${{ inputs.tag }}
+          path: |
+            watch_${{ inputs.tag }}.jsonl
+            watch_${{ inputs.tag }}_final.json
+          if-no-files-found: ignore
+          retention-days: 7
