@@ -18,13 +18,17 @@ on:
         description: "attempt mysql read-only dump if 3306 speaks protocol"
         required: false
         default: "1"
+      runner:
+        description: "runner label"
+        required: false
+        default: "ubuntu-latest"
 
 permissions:
   contents: read
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
