@@ -1,0 +1,1 @@
+{"ip": "43.252.244.99", "port": 8017, "proto": "http", "banner": "HTTP/1.1 200 OK", "dt": 0.54, "raw": "HTTP/1.1 200 OK\r\nContent-type: text/plain\r\nContent-length: 19\r\n\r\n", "cidr": "43.252.244.0/24", "ts": "2027-01-02T08:07:12Z"}
