@@ -1,0 +1,1 @@
+{"ip": "43.252.245.142", "port": 18080, "proto": "http", "banner": "HTTP/1.1 200 OK", "dt": 0.47, "raw": "HTTP/1.1 200 OK\r\nServer: Tengine\r\nDate: Sat, 02 Jan 2027 06:00:50 GMT\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: 6491\r\nLast-Modified: Wed, 25 Feb 2026 06:25:02 GMT\r\nConnection: close\r\nVa", "cidr": "43.252.245.0/24", "ts": "2027-01-02T06:00:50Z"}
