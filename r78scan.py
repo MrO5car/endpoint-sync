@@ -84,14 +84,19 @@ def sh(cmd, cwd=None):
 
 
 def commit_push(tag, files, cwd):
-    for attempt in range(3):
-        sh("git add " + " ".join(files), cwd)
-        rc, o = sh("git -c user.email=ci@example.com -c user.name=ci commit -m 'r78 %s' --quiet" % tag, cwd)
-        sh("git pull --rebase --quiet origin main", cwd)
-        rc, o = sh("git push --quiet origin HEAD:main", cwd)
+    g = "git -c user.email=ci@example.com -c user.name=ci -c core.editor=true"
+    for attempt in range(4):
+        try:
+            sh(g + " add " + " ".join(files), cwd)
+            sh(g + " commit -m 'r78 %s' --quiet" % tag, cwd)
+            sh(g + " fetch --quiet origin main", cwd)
+            sh(g + " rebase --quiet FETCH_HEAD", cwd)
+            rc, o = sh(g + " push --quiet origin HEAD:main", cwd)
+        except Exception:
+            rc = 1
         if rc == 0:
             return True
-        time.sleep(3)
+        time.sleep(4)
     return False
 
 
@@ -134,7 +139,7 @@ def main():
             fs.write("%s %d\n" % (cidr, port)); fs.flush()
             if ph:
                 commit_push(tag, [hitsf, statef], ".")
-            elif pi % 10 == 9:
+            elif pi % 5 == 4 or pi == len(todo) - 1:
                 commit_push(tag, [statef], ".")
             if pi % 5 == 0:
                 print("PORTDONE %s port=%d (%d/%d) elapsed=%.0fs hits=%d" % (cidr, port, pi + 1, len(todo), time.time() - t0, hits), flush=True)
