@@ -1,0 +1,55 @@
+name: r78s5
+on:
+  workflow_dispatch:
+    inputs:
+      cidr:
+        description: "CIDR to scan"
+        required: true
+        default: "43.252.244.0/24"
+      ports:
+        description: "tierA | all | comma list"
+        required: false
+        default: "tierA"
+      timeout:
+        description: "probe timeout seconds"
+        required: false
+        default: "1.2"
+      conc:
+        description: "concurrency"
+        required: false
+        default: "16"
+      tag:
+        description: "run tag (result file names)"
+        required: true
+        default: "apiscan"
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: scan
+        env:
+          R78_CIDR: ${{ inputs.cidr }}
+          R78_PORTS: ${{ inputs.ports }}
+          R78_TIMEOUT: ${{ inputs.timeout }}
+          R78_CONC: ${{ inputs.conc }}
+          R78_TAG: ${{ inputs.tag }}
+          R78_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 r78s5.py
+      - name: upload result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r78s5-${{ inputs.tag }}
+          path: |
+            r78/${{ inputs.tag }}.jsonl
+            r78/${{ inputs.tag }}.state
+          if-no-files-found: ignore
+          retention-days: 7
