@@ -1,9 +1,9 @@
 {
- "ts": "2027-01-02T00:24:15Z",
- "tag": "pw0101T1850Z",
- "round": 129,
- "egress": "13.105.117.240",
- "started": "2027-01-01T18:58:59Z",
+ "ts": "2027-01-02T00:30:01Z",
+ "tag": "pw0102T0029Z",
+ "round": 1,
+ "egress": "13.105.117.105",
+ "started": "2027-01-02T00:30:00Z",
  "baseline": {
   "80": "open",
   "9962": "refused",
@@ -19,11 +19,11 @@
   "8080": "timeout"
  },
  "rtt": {
-  "80": 0.159,
-  "9962": 0.158,
-  "3306": 0.159,
-  "443": 0.159,
-  "8080": 5.023
+  "80": 0.108,
+  "9962": 0.117,
+  "3306": 0.115,
+  "443": 0.107,
+  "8080": 5.006
  },
  "fingerprints": [
   {
@@ -45,92 +45,13 @@
    "error": null
   }
  ],
- "extra_survey": [
-  {
-   "port": 6060,
-   "state": "timeout",
-   "rtt": 4.007,
-   "errno": 35
-  },
-  {
-   "port": 8081,
-   "state": "timeout",
-   "rtt": 4.009,
-   "errno": 35
-  },
-  {
-   "port": 8443,
-   "state": "timeout",
-   "rtt": 4.005,
-   "errno": 35
-  },
-  {
-   "port": 9000,
-   "state": "timeout",
-   "rtt": 4.002,
-   "errno": 35
-  },
-  {
-   "port": 9090,
-   "state": "timeout",
-   "rtt": 4.002,
-   "errno": 35
-  },
-  {
-   "port": 9999,
-   "state": "timeout",
-   "rtt": 4.006,
-   "errno": 35
-  },
-  {
-   "port": 3000,
-   "state": "timeout",
-   "rtt": 4.004,
-   "errno": 35
-  },
-  {
-   "port": 5000,
-   "state": "timeout",
-   "rtt": 4.005,
-   "errno": 35
-  },
-  {
-   "port": 6379,
-   "state": "timeout",
-   "rtt": 4.005,
-   "errno": 35
-  },
-  {
-   "port": 27017,
-   "state": "timeout",
-   "rtt": 4.004,
-   "errno": 35
-  },
-  {
-   "port": 22,
-   "state": "timeout",
-   "rtt": 4.004,
-   "errno": 35
-  },
-  {
-   "port": 8000,
-   "state": "timeout",
-   "rtt": 4.004,
-   "errno": 35
-  },
-  {
-   "port": 8888,
-   "state": "timeout",
-   "rtt": 4.004,
-   "errno": 35
-  }
- ],
+ "extra_survey": [],
  "events": [],
  "first_80_fp": {
   "port": 80,
   "method": "GET",
   "path": "/",
-  "elapsed": 0.32,
+  "elapsed": 0.22,
   "status_line": "HTTP/1.1 200 OK",
   "body_len": 1676,
   "body_md5": "25e668460167469740251082dc8cf915",
