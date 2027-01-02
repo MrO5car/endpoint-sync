@@ -1,0 +1,1 @@
+{"ip": "43.252.244.254", "port": 8082, "proto": "http", "banner": "HTTP/1.1 200 OK", "dt": 0.52, "raw": "HTTP/1.1 200 OK\r\nDate: Sat, 02 Jan 2027 13:00:44 GMT\r\nServer: Webs\r\nX-Frame-Options: SAMEORIGIN\r\nETag: \"0-12db-1e0\"\r\nContent-Length: 480\r\nContent-Type: text/html\r\nConnection: close\r\nLast-Modified: Wed", "cidr": "43.252.244.0/24", "ts": "2027-01-02T06:04:25Z"}
