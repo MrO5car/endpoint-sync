@@ -1,1 +1,2 @@
 {"ip": "43.252.244.172", "port": 1080, "proto": "socks5", "banner": "05ff", "dt": 0.42, "cidr": "43.252.244.0/24", "ts": "2027-01-02T06:12:55Z"}
+{"ip": "43.252.244.180", "port": 8080, "proto": "http", "banner": "HTTP/1.1 403 Forbidden", "dt": 0.42, "raw": "HTTP/1.1 403 Forbidden\r\nDate: Sat, 02 Jan 2027 06:46:33 GMT\r\nServer: Apache/2.4.6 (CentOS) PHP/7.3.33\r\nLast-Modified: Thu, 16 Oct 2014 13:20:58 GMT\r\nETag: \"1321-5058a1e728280\"\r\nAccept-Ranges: bytes\r\nC", "cidr": "43.252.244.0/24", "ts": "2027-01-02T06:46:43Z"}
